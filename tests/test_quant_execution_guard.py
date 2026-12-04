@@ -17,3 +17,13 @@ class TestQuantExecutionGuard(unittest.TestCase):
         self.assertEqual((sig, lev), (1, 10))
         with self.assertRaises(ValueError):
             evaluate_bar_signal_and_leverage(candles, 1, notional=1000, margin_equity=0)
+
+    def test_bar_signal_boundary_index_zero_and_leverage_exceed(self) -> None:
+        # [FOREX-LEVERAGE-CANARY-G602]
+        candles = [{"close": 100}, {"close": 105}, {"close": 90}]
+        # index = 0 should raise (causal indexing requires index > 0)
+        with self.assertRaises(ValueError):
+            evaluate_bar_signal_and_leverage(candles, 0, notional=1000, margin_equity=100)
+        # leverage = 21 should raise (exceeds MAX_LEVERAGE = 20)
+        with self.assertRaises(ValueError):
+            evaluate_bar_signal_and_leverage(candles, 1, notional=2100, margin_equity=100)
