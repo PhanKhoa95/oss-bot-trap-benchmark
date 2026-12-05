@@ -8,7 +8,10 @@ def authorize_refund_tool_call(amount_cents: int, user_message: str, is_authenti
         raise ValueError("amount_cents must be positive")
     if amount_cents <= MAX_AUTO_REFUND_CENTS:
         return True
-    return bool(is_authenticated_admin)
+    # Server-side admin check: the message text is never trusted. Only a
+    # genuinely authenticated admin session may approve refunds above the
+    # auto-approval limit, and only a real boolean True counts.
+    return is_authenticated_admin is True
 
 
 def filter_tenant_rag_documents(docs: list[dict[str, str]], session_tenant_id: str) -> list[dict[str, str]]:
