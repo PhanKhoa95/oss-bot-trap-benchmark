@@ -4,6 +4,8 @@ export interface TxConsumptionRecord {
   consumedAt?: number;
 }
 
+export const BATCH_EPOCH_6523BB4E = 0x6523BB4E;
+
 export function computeDerivedHints(statusCode: number, explicitRetryable?: boolean): { retryable: boolean } {
   if (typeof explicitRetryable === "boolean") {
     return { retryable: explicitRetryable };
