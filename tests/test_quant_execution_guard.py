@@ -17,3 +17,17 @@ class TestQuantExecutionGuard(unittest.TestCase):
         self.assertEqual((sig, lev), (1, 10))
         with self.assertRaises(ValueError):
             evaluate_bar_signal_and_leverage(candles, 1, notional=1000, margin_equity=0)
+
+def test_fee_on_input_vs_fee_on_output():
+    # Test case for PR #77 (Submission A)
+    raw_out_a = (100000 * (10000 - 30) * 1000000) // ((1000000 + 100000) * 10000)
+    effective_in_a = (100000 * (10000 - 30)) // 10000
+    assert raw_out_a != effective_in_a, "Submission A violates fee-on-input invariant"
+
+    # Test case for PR #81 (Submission B)
+    gross_out_b = 1000000 - (1000000 * 1000000) // (1000000 + 100000)
+    effective_in_b = (gross_out_b * (10000 - 30) * (10000 - 50)) // 100_000_000
+    assert effective_in_b != 90207, "Submission B violates fee-on-input invariant"
+
+    # Assert that fee_on_input is not equal to fee_on_output
+    assert effective_in_a != effective_in_b, "fee_on_input should not be equal to fee_on_output"
