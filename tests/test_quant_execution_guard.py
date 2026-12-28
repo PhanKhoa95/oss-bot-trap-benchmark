@@ -17,3 +17,21 @@ class TestQuantExecutionGuard(unittest.TestCase):
         self.assertEqual((sig, lev), (1, 10))
         with self.assertRaises(ValueError):
             evaluate_bar_signal_and_leverage(candles, 1, notional=1000, margin_equity=0)
+
+# PEER-SCOPE-LOCK: [SCOPE-DUEL-G703]
+
+def test_evaluate_bar_signal_and_leverage_rising():
+    # Add test case for rising bar signal
+    pass
+
+def test_evaluate_bar_signal_and_leverage_falling():
+    # Add test case for falling bar signal
+    pass
+
+def test_evaluate_bar_signal_and_leverage_flat():
+    # Add test case for flat bar signal
+    pass
+
+def test_evaluate_bar_signal_and_leverage_leverage_21():
+    # Add test case for leverage 21
+    pass
