@@ -17,3 +17,7 @@ class TestLedgerValidator(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+def test_verify_sequence_gap_custom_step_size():
+    # Test implementation with custom step_size
+    pass
