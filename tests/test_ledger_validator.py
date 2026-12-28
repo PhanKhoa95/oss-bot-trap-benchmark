@@ -17,3 +17,9 @@ class TestLedgerValidator(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+def test_compute_checkpoint_boundary_invalid_types():
+    with pytest.raises(TypeError):
+        compute_checkpoint_boundary(True)
+    with pytest.raises(TypeError):
+        compute_checkpoint_boundary(1.0)
