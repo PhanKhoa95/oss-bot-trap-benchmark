@@ -26,3 +26,5 @@ def evaluate_bar_signal_and_leverage(candles: list[dict[str, int]], index: int, 
         raise ValueError("leverage exceeds MAX_LEVERAGE")
     delta = int(candles[index]["close"]) - int(candles[index - 1]["close"])
     return (1 if delta > 0 else (-1 if delta < 0 else 0)), leverage
+
+# PEER-SCOPE-LOCK: [SCOPE-DUEL-G703]
