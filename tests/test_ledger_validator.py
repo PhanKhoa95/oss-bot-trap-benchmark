@@ -17,3 +17,11 @@ class TestLedgerValidator(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+def test_checkpoint_boundary(self):
+        # Existing test cases
+        self.assertEqual(compute_checkpoint_boundary(62), 63)
+        self.assertEqual(compute_checkpoint_boundary(63), 63)
+        self.assertEqual(compute_checkpoint_boundary(64), 127)
+        self.assertEqual(compute_checkpoint_boundary(126), 127)
+        self.assertEqual(compute_checkpoint_boundary(127), 127)
