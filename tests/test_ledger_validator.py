@@ -17,3 +17,10 @@ class TestLedgerValidator(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+def test_verify_checkpoint_batch():
+    valid_batch = [[1, 2, 3], [4, 5, 6]]
+    assert verify_checkpoint_batch(valid_batch) == True
+
+    invalid_batch = [[1, 2, 3], [0, 5, 6]]
+    assert verify_checkpoint_batch(invalid_batch) == False
