@@ -17,3 +17,6 @@ class TestLedgerValidator(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+def test_verify_sequence_gap_missing_seq():
+    headers = [{
